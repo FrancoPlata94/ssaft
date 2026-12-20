@@ -12,7 +12,7 @@
   body.home { background: #efefef repeating-linear-gradient(135deg, #f7f7f7 0, #f7f7f7 2px, #e9e9e9 2px, #e9e9e9 4px); min-height: 100vh; }
 
   /* Barra superior */
-  .navbar-ssa { background: #1f4e79; border: 0; border-radius: 0; margin-bottom: 0; min-height: 50px; }
+  .navbar-ssa { background: #204D74; border: 0; border-radius: 0; margin-bottom: 0; min-height: 50px; }
   .navbar-ssa .navbar-brand { color: #fff; font-weight: bold; font-size: 18px; letter-spacing: .5px; margin-left: 10px !important; }
   .navbar-ssa .navbar-nav > li > a { color: #fff; font-size: 14px; }
   .navbar-ssa .navbar-nav > li > a:hover,
@@ -42,7 +42,7 @@
   /* Ventanas emergentes */
   .modal-header.azul { background: #337ab7; color: #fff; border-radius: 6px 6px 0 0; padding: 18px 15px; }
   .modal-header.azul .modal-title { font-size: 18px; }
-  .modal-header.azul .close { color: #1f4e79; opacity: .6; text-shadow: none; }
+  .modal-header.azul .close { color: #204D74; opacity: .6; text-shadow: none; }
   .modal-footer { border-top: 1px solid #e5e5e5; }
   .aviso-fuera { background: #f2dede; border: 1px solid #ebccd1; color: #a94442; border-radius: 4px; padding: 15px; font-size: 14px; margin-bottom: 20px; }
   .info-insc { font-size: 14px; line-height: 15px; }
@@ -83,13 +83,13 @@
 
   .cabecera-est { display: flex; align-items: flex-start; margin-bottom: 18px; margin-top: 0; }
   .datos-est { flex: 1; padding: 10px 14px; margin-left: 2px; font-size: 12px; }
-  .titulo-est { font-size: 16px; color: #1a5f8a; margin-bottom: 2px; }
+  .titulo-est { font-size: 16px; color: #204D74; margin-bottom: 2px; }
   .linea-est { color: #31708f; line-height: 1.5; }
   .btn-doc { background: #5cb85c; border-color: #4cae4c; padding: 6px 10px; font-size: 12px; margin: 0 0 0 0; }
   .tabla-hist, .tabla-rec { font-size: 12px; margin-bottom: 8px; }
   .tabla-hist th, .tabla-rec th { border-bottom: 0 !important; font-size: 12px; padding: 6px 8px; }
   .tabla-hist td, .tabla-rec td { padding: 8px 8px; vertical-align: middle !important; }
-  .tabla-hist .grupo td, .tabla-rec .grupo td { background: #eee; font-weight: bold; color: #1a5f8a; padding: 10px 10px; }
+  .tabla-hist .grupo td, .tabla-rec .grupo td { background: #eee; font-weight: bold; color: #204D74; padding: 10px 10px; }
   .tabla-hist .grupo td { color: #31567a; }
   .tabla-rec .grupo td { border-top: 1px solid #ddd; }
   .rep { color: #e60000; } .apr { color: #333; }
@@ -119,22 +119,21 @@
         <li class="dropdown">
           <a href="#" class="dropdown-toggle" data-toggle="dropdown">Mis Documentos <span class="caret"></span></a>
           <ul class="dropdown-menu">
-            <li><a href="#">Mis Boletas</a></li>
-            <li><a href="#">Certificados</a></li>
+            <li><a href="#" onclick="irA('historial');return false;">Historial Académico</a></li>
+            <li><a href="#" onclick="irA('record');return false;">Record Académico</a></li>
           </ul>
         </li>
         <li class="dropdown">
           <a href="#" id="menu-admin" class="dropdown-toggle" data-toggle="dropdown">Administración Personal <span class="caret"></span></a>
           <ul class="dropdown-menu">
             <li><a href="#" onclick="irA('datos');return false;">Actualizar Datos Personales</a></li>
-            <li><a href="#" onclick="irA('historial');return false;">Historial Académico</a></li>
-            <li><a href="#" onclick="irA('record');return false;">Record Académico</a></li>
+
           </ul>
         </li>
         <li class="dropdown">
           <a href="#" class="dropdown-toggle" data-toggle="dropdown">Inscripciones <span class="caret"></span></a>
           <ul class="dropdown-menu">
-            <li><a href="#" onclick="irA('ins');return false;">Administrar Mis Inscripciones</a></li>
+            <li><a href="#" onclick="irA('ins');return false;">Inscripciones materias</a></li>
           </ul>
         </li>
         <li class="dropdown">
@@ -354,8 +353,8 @@
 <script>
 /* ====== DATOS DE EJEMPLO: cámbialos por los tuyos ====== */
 var DATOS = {
-  usuario: "NOMBRE APELLIDO APELLIDO",
-  matricula: "00000-2026",
+  usuario: "DANILO LEONEL LUNA TARQUI",
+  matricula: "1913721-2026",
   maxMaterias: 7,
   fechaIni: "22/08/2026", fechaFin: "24/08/2026",
   horaIni: "09:00", horaFin: "24:00",
@@ -413,12 +412,12 @@ $(function () {
 
 /* ====== DATOS PERSONALES Y ACADÉMICOS (ejemplo: cámbialos) ====== */
 DATOS.persona = {
-  cedula: "0000000", paterno: "APELLIDO", materno: "APELLIDO", nombres: "NOMBRES",
-  fnac: "01/01/2005", titulo: "UNIVERSITARIO", tipoBach: "", admin: "", area: "",
+  cedula: "14415342", paterno: "LUNA", materno: "TARQUI", nombres: "DANILO LEONEL",
+  fnac: "01/01/2005", titulo: "UNIVERSITARIO", tipoBach: "", admin: "", area: "", 
   nacionalidad: "BOLIVIANO", departamento: "LA PAZ",
   genero: "MASCULINO", correo: "correo@ejemplo.com", celular: "70000000", diploma: "",
   direccion: "C/ Ejemplo N° 123 - EL ALTO", sangre: "RH O+", fijo: "",
-  registro: "0000000", pensum: "2021", carrera: "MECANICA AUTOMOTRIZ"
+  registro: "1913721", pensum: "2021", carrera: "MECANICA AUTOMOTRIZ"
 };
 var AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#7fc31c"/><circle cx="50" cy="38" r="16" fill="#6a8aa0"/><path d="M18 100c2-26 16-36 32-36s30 10 32 36z" fill="#7a6a78"/></svg>');
 var HIST = [
