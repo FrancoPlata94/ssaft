@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.S.A.</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; background: #fff; }
+  .stripes { background: #efefef repeating-linear-gradient(135deg, #f7f7f7 0, #f7f7f7 2px, #e9e9e9 2px, #e9e9e9 4px); }
+  body.home { background: #efefef repeating-linear-gradient(135deg, #f7f7f7 0, #f7f7f7 2px, #e9e9e9 2px, #e9e9e9 4px); min-height: 100vh; }
+
+  /* Barra superior */
+  .navbar-ssa { background: #1f4e79; border: 0; border-radius: 0; margin-bottom: 0; min-height: 50px; }
+  .navbar-ssa .navbar-brand { color: #fff; font-weight: bold; font-size: 18px; letter-spacing: .5px; margin-left: 10px !important; }
+  .navbar-ssa .navbar-nav > li > a { color: #fff; font-size: 14px; }
+  .navbar-ssa .navbar-nav > li > a:hover,
+  .navbar-ssa .navbar-nav > .open > a,
+  .navbar-ssa .navbar-nav > .open > a:focus { background: #19405f; color: #fff; }
+  .navbar-ssa .navbar-nav > li > a.dim { color: #9ec0dc; }
+  .navbar-ssa .dropdown-menu > li > a { font-size: 14px; }
+
+  .band { height: 48px; }
+  #view-ins { display: none; }
+  .home-box { background: #eee; max-width: 1140px; margin: 48px auto 0; padding: 48px 60px; }
+
+  /* Administrar mis inscripciones */
+  .well-info { background: #d9edf7; border: 1px solid #bce8f1; color: #31708f; border-radius: 4px; padding: 15px 15px 12px; }
+  .well-info h2 { margin: 24px 0 12px; font-size: 24px; font-weight: bold; color: #1a6f94; }
+  .well-info p { margin: 0 0 4px; line-height: 1.45; }
+  .tabla-ins { margin-top: 20px; }
+  .tabla-ins th { background: #dff0d8; border-bottom: 2px solid #ddd !important; }
+  .tabla-ins td { vertical-align: middle !important; }
+  .btn-cafe { background: #7b3f00; border-color: #6a3500; color: #fff; }
+  .btn-cafe:hover, .btn-cafe:focus { background: #5f3000; color: #fff; }
+  .btn-naranja { background: #f0ad4e; border-color: #eea236; color: #fff; }
+  .btn-naranja:hover, .btn-naranja:focus { background: #ec971f; color: #fff; }
+  .btn-naranja2 { background: #f89406; border-color: #e08500; color: #fff; }
+  .btn-naranja2:hover { background: #d98005; color: #fff; }
+
+  /* Ventanas emergentes */
+  .modal-header.azul { background: #337ab7; color: #fff; border-radius: 6px 6px 0 0; padding: 18px 15px; }
+  .modal-header.azul .modal-title { font-size: 18px; }
+  .modal-header.azul .close { color: #1f4e79; opacity: .6; text-shadow: none; }
+  .modal-footer { border-top: 1px solid #e5e5e5; }
+  .aviso-fuera { background: #f2dede; border: 1px solid #ebccd1; color: #a94442; border-radius: 4px; padding: 15px; font-size: 14px; margin-bottom: 20px; }
+  .info-insc { font-size: 14px; line-height: 15px; }
+  .info-insc .rojo { color: red; font-weight: bold; }
+  .info-insc .azulb { color: blue; font-weight: bold; }
+  .info-insc .icono-rojo { color: #d9534f; }
+  .tabla-mat { border: 1px solid #000; border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 8px; }
+  .tabla-mat th, .tabla-mat td { border: 1px solid #000; padding: 6px 5px; vertical-align: top; }
+  .tabla-mat th { font-size: 14px; }
+  .tabla-mat td { height: 41px; }
+  .tabla-mat .btn { padding: 6px 10px; font-size: 12px; }
+  .tabla-mat .btn-naranja .glyphicon { color: #5cb85c; }
+
+  .modal.apilado .modal-dialog { margin-top: 20px; }
+  .tabla-notas { margin-bottom: 0; }
+  .tabla-notas th { font-size: 14px; border-bottom: 2px solid #ddd !important; }
+  .scroll-notas { max-height: 152px; overflow-y: auto; }
+  .fila-verde { background: #dff0d8; font-weight: bold; }
+  .fila-amarilla { background: #fcf8e3; }
+  .tabla-doc { width: 100%; margin-top: 20px; font-size: 12px; }
+  .tabla-doc th { padding: 8px 18px; font-size: 14px; border-bottom: 2px solid #ddd; }
+  .tabla-doc td { padding: 8px 18px; }
+  .tabla-doc td.aux-vacio { background: #fcf8e3; }
+
+  /* Nuevas vistas */
+  .vista { display: none; }
+  .pagina { max-width: 1026px; width: 100%; padding: 0 5px; }
+  .req { color: #d9232d; font-size: 11px; }
+  .avatar-grande { width: 162px; height: 162px; border-radius: 50%; border: 1px solid #5a8f1a; object-fit: cover; }
+  .avatar-chico { width: 74px; height: 88px; border-radius: 50% / 50%; object-fit: cover; float: left; margin: 0 2px 0 14px; }
+  #form-datos .fila { display: flex; align-items: flex-start; margin-bottom: 12px; }
+  #form-datos label { width: 41%; font-size: 12.5px; font-weight: bold; padding: 8px 14px 0 0; margin: 0; line-height: 1.4; }
+  #form-datos .form-control { width: 59%; height: 31px; font-size: 12.5px; padding: 4px 12px; border-radius: 3px; }
+  #form-datos textarea.form-control { height: 67px; resize: vertical; }
+  #form-datos .form-control[readonly] { background: #eee; }
+  .btn-actualizar { margin-left: 41%; background: #5cb85c; border: 1px solid #4cae4c; color: #fff; padding: 9px 14px; font-size: 14px; border-radius: 3px; }
+  .btn-actualizar:hover { background: #449d44; }
+
+  .cabecera-est { display: flex; align-items: flex-start; margin-bottom: 18px; margin-top: 0; }
+  .datos-est { flex: 1; padding: 10px 14px; margin-left: 2px; font-size: 12px; }
+  .titulo-est { font-size: 16px; color: #1a5f8a; margin-bottom: 2px; }
+  .linea-est { color: #31708f; line-height: 1.5; }
+  .btn-doc { background: #5cb85c; border-color: #4cae4c; padding: 6px 10px; font-size: 12px; margin: 0 0 0 0; }
+  .tabla-hist, .tabla-rec { font-size: 12px; margin-bottom: 8px; }
+  .tabla-hist th, .tabla-rec th { border-bottom: 0 !important; font-size: 12px; padding: 6px 8px; }
+  .tabla-hist td, .tabla-rec td { padding: 8px 8px; vertical-align: middle !important; }
+  .tabla-hist .grupo td, .tabla-rec .grupo td { background: #eee; font-weight: bold; color: #1a5f8a; padding: 10px 10px; }
+  .tabla-hist .grupo td { color: #31567a; }
+  .tabla-rec .grupo td { border-top: 1px solid #ddd; }
+  .rep { color: #e60000; } .apr { color: #333; }
+  .resumen-verde { background: #dff0d8; margin: 6px 7px 0; border-collapse: collapse; font-size: 12px; font-weight: bold; }
+  .resumen-verde td { padding: 9px 8px; border-right: 1px solid #fff; white-space: nowrap; }
+  .panel-gris { background: #999; padding: 7px 7px 26px; }
+  .panel-gris table { width: 100%; background: #d3d3d3; border: 1px solid #ddd; font-size: 12px; font-weight: bold; }
+  .panel-gris td { padding: 8px 8px; border: 1px solid #e6e6e6; }
+  .c-azul { color: #0b5aa0; } .c-verde { color: #0b6b1f; } .c-rojo { color: #c9302c; } .c-cafe { color: #8a5a00; } .c-neg { color: #111; }
+</style>
+</head>
+<body class="home">
+
+<!-- ===== BARRA SUPERIOR ===== -->
+<nav class="navbar navbar-ssa">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#menu-ssa">
+        <span class="icon-bar" style="background:#fff"></span>
+        <span class="icon-bar" style="background:#fff"></span>
+        <span class="icon-bar" style="background:#fff"></span>
+      </button>
+      <a class="navbar-brand" href="#" onclick="irA('home');return false;">S.S.A.</a>
+    </div>
+    <div class="collapse navbar-collapse" id="menu-ssa">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">Mis Documentos <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Mis Boletas</a></li>
+            <li><a href="#">Certificados</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#" id="menu-admin" class="dropdown-toggle" data-toggle="dropdown">Administración Personal <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="#" onclick="irA('datos');return false;">Actualizar Datos Personales</a></li>
+            <li><a href="#" onclick="irA('historial');return false;">Historial Académico</a></li>
+            <li><a href="#" onclick="irA('record');return false;">Record Académico</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">Inscripciones <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="#" onclick="irA('ins');return false;">Administrar Mis Inscripciones</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seguridad <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Cambiar Contraseña</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right" style="margin-right:6px">
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="glyphicon glyphicon-user"></i> <span class="nombre-usuario"></span> <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Mi Perfil</a></li>
+            <li role="separator" class="divider"></li>
+            <li><a href="#">Cerrar Sesión</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== VISTA: INICIO ===== -->
+<div id="view-home">
+  <div class="home-box">Bienvenido al Sistema</div>
+</div>
+
+<!-- ===== VISTA: ADMINISTRAR MIS INSCRIPCIONES ===== -->
+<div id="view-ins" class="vista">
+  <div class="band stripes"></div>
+  <div class="container" style="max-width:925px;width:100%;padding:0">
+    <div class="well-info">
+      <h2>Administrar Mis Inscripciones</h2>
+      <p>Gestiona <b>inscripciones</b> durante su <b>formación académica</b> a partir de la implementación del Sistema de Seguimiento Académico en su Carrera, para <b>ver detalles de su inscripción</b> presione sobre un registro de la lista desplegada.</p>
+    </div>
+    <table class="table tabla-ins">
+      <thead>
+        <tr><th>Nro.</th><th>Nombre</th><th>Gestion</th><th>Periodo</th><th></th><th></th></tr>
+      </thead>
+      <tbody id="lista-ins"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== VISTA: DATOS PERSONALES ===== -->
+<div id="view-datos" class="vista">
+  <div class="band stripes"></div>
+  <div class="container pagina">
+    <div class="well-info" style="padding:15px 14px 10px">
+      <h2 style="margin:10px 0 8px">Actualizar Datos Personales</h2>
+      <p style="font-size:12px">Te permite actualizar tus <b>Datos Personales</b>, llena cuidadosamente el formulario con los campos requeridos marcados con ( <span class="req">*</span> ).</p>
+    </div>
+    <div class="text-center" style="margin:18px 0 26px"><img class="avatar-grande" alt="foto"></div>
+    <div class="row" id="form-datos" style="padding:0 5px 30px">
+      <div class="col-sm-6" id="col-izq"></div>
+      <div class="col-sm-6" id="col-der"></div>
+    </div>
+  </div>
+  <div class="band stripes" style="height:48px"></div>
+</div>
+
+<!-- ===== VISTA: HISTORIAL ===== -->
+<div id="view-historial" class="vista">
+  <div class="band stripes"></div>
+  <div class="container pagina">
+    <div class="cabecera-est">
+      <img class="avatar-chico" alt="foto">
+      <div class="well-info datos-est">
+        <div class="titulo-est">HISTORIAL ACADEMICO</div>
+        <div class="linea-est">— Estudiante <b class="est-nombre"></b> con Cedula de Identidad No.<b class="est-ci"></b> y Registro Universitario <b class="est-reg"></b>.</div>
+        <div class="linea-est">— Pensum de Estudio <b class="est-pensum"></b> Mencion <b>Default</b></div>
+      </div>
+    </div>
+    <button class="btn btn-success btn-sm btn-doc" onclick="genPDF('historial')"><i class="fa fa-file-pdf-o"></i> Generar Documento</button>
+    <table class="table tabla-hist">
+      <thead><tr><th>No.</th><th>Sigla</th><th class="text-center">Materia</th><th>Par.</th><th>Nota</th><th>Folio</th><th>Libro</th><th>Observación</th><th class="text-center">Docente</th></tr></thead>
+      <tbody id="hist-cuerpo"></tbody>
+    </table>
+    <table class="resumen-verde"><tr id="hist-resumen"></tr></table>
+    <div class="panel-gris" style="margin-top:42px"><table id="hist-panel"></table></div>
+  </div>
+</div>
+
+<!-- ===== VISTA: RECORD ===== -->
+<div id="view-record" class="vista">
+  <div class="band stripes"></div>
+  <div class="container pagina">
+    <div class="cabecera-est">
+      <img class="avatar-chico" alt="foto">
+      <div class="well-info datos-est">
+        <div class="titulo-est">RECORD ACADEMICO</div>
+        <div class="linea-est">— Estudiante <b class="est-nombre"></b> con Cedula de Identidad No.<b class="est-ci"></b> y Registro Universitario <b class="est-reg"></b>.</div>
+        <div class="linea-est">— Pensum de Estudio <b class="est-pensum"></b> Mencion <b>Default</b></div>
+      </div>
+    </div>
+    <button class="btn btn-success btn-sm btn-doc" onclick="genPDF('record')"><i class="fa fa-file-pdf-o"></i> Generar Documento</button>
+    <table class="table tabla-rec">
+      <thead><tr><th style="width:80px">SIGLA</th><th class="text-center">MATERIA</th><th class="text-center">NOTA</th><th class="text-center">PERIODO</th><th class="text-center">GESTION</th><th class="text-center">FOLIO</th><th class="text-center">LIBRO</th><th class="text-center">OBSERVACION</th></tr></thead>
+      <tbody id="rec-cuerpo"></tbody>
+    </table>
+    <div class="panel-gris"><table id="rec-panel"></table></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: REALIZAR INSCRIPCIÓN ===== -->
+<div class="modal fade" id="modalInsc" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg" style="width:900px;max-width:96%">
+    <div class="modal-content">
+      <div class="modal-header azul">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Realizar Inscripción</h4>
+      </div>
+      <div class="modal-body" style="padding:15px 15px 40px">
+        <div class="aviso-fuera" id="aviso-rango">USTED ESTA FUERA DEL RANGO PERMITIDO DE INSCRIPCION</div>
+        <div class="row" style="margin:0 0 6px 4px">
+          <div class="col-sm-6 info-insc" style="padding:0">
+            <div><i class="fa fa-credit-card icono-rojo"></i> Matricula Nro. <span id="mat-nro"></span></div>
+            <div style="margin-top:8px"><i class="fa fa-desktop"></i> Max.Materias a Insc: <b id="mat-max"></b></div>
+            <div><i class="fa fa-bell-o"></i> Inscrito a <b id="mat-insc"></b> Materias.</div>
+            <div><span class="azulb">FECHA :</span> <span class="rojo" id="f-ini"></span> <span class="azulb" style="font-weight:normal;color:#333">a</span> <span class="rojo" id="f-fin"></span></div>
+            <div><span class="azulb">HORA :</span> <span class="rojo" id="h-ini"></span> <span style="color:#333">a</span> <span class="rojo" id="h-fin"></span></div>
+          </div>
+          <div class="col-sm-6" style="padding-left:0;margin-top:-6px">
+            <div class="btn-group">
+              <button class="btn btn-cafe btn-sm" style="padding:8px 12px" onclick="abrirHorario()"><i class="fa fa-folder-open-o"></i> Ver Horario</button>
+              <button class="btn btn-naranja2 btn-sm" style="padding:8px 12px" onclick="alert('Aquí se genera la boleta en PDF.')"><i class="fa fa-file-pdf-o"></i> Generar Boleta</button>
+            </div>
+          </div>
+        </div>
+        <table class="tabla-mat">
+          <thead><tr><th style="width:42px">#</th><th style="width:138px">sigla</th><th>Materia</th><th style="width:272px">Ver Paralelos</th></tr></thead>
+          <tbody id="tabla-materias"></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: NOTAS DE MATERIA ===== -->
+<div class="modal fade apilado" id="modalNotas" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg" style="width:900px;max-width:96%">
+    <div class="modal-content">
+      <div class="modal-header azul">
+        <h4 class="modal-title" id="notas-titulo"></h4>
+      </div>
+      <div class="modal-body" style="padding:15px">
+        <div class="scroll-notas">
+          <table class="table tabla-notas">
+            <thead><tr><th style="width:95px">#</th><th>Ponderacion</th><th style="width:270px">Nota</th></tr></thead>
+            <tbody id="notas-cuerpo"></tbody>
+          </table>
+        </div>
+        <table class="tabla-doc">
+          <thead><tr><th>INFORMACION DOC</th><th>INFORMACION AUX</th></tr></thead>
+          <tbody><tr><td id="notas-doc"></td><td class="aux-vacio" style="padding:8px 0"></td></tr></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: PARALELOS ===== -->
+<div class="modal fade apilado" id="modalPar" tabindex="-1" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header azul">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title" id="par-titulo"></h4>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered table-condensed" style="font-size:13px">
+          <thead><tr><th>Paralelo</th><th>Docente</th><th>Estado</th></tr></thead>
+          <tbody id="par-cuerpo"></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: HORARIOS ===== -->
+<div class="modal fade apilado" id="modalHorario" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header azul">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Horario</h4>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-bordered table-condensed" style="font-size:12px">
+            <thead><tr><th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr></thead>
+            <tbody id="horario-cuerpo"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* ====== DATOS DE EJEMPLO: cámbialos por los tuyos ====== */
+var DATOS = {
+  usuario: "NOMBRE APELLIDO APELLIDO",
+  matricula: "00000-2026",
+  maxMaterias: 7,
+  fechaIni: "22/08/2026", fechaFin: "24/08/2026",
+  horaIni: "09:00", horaFin: "24:00",
+  inscripciones: [{ nombre: "SEGUNDO 2026", gestion: 2026, periodo: "SEGUNDO" }],
+  materias: [
+    { sigla: "MAT100",  nombre: "ALGEBRA",               par: "L", doc: "M.Sc. LUIS FERNANDO POCOREY CHOQUE", final: 51, t2: [0, 51] },
+    { sigla: "MAT101",  nombre: "CALCULO I",             par: "C", doc: "Docente por asignar", final: 51, t2: [0, 51] },
+    { sigla: "ART100",  nombre: "DIBUJO TECNICO I",      par: "A", doc: "Docente por asignar", final: 51, t2: [0, 51] },
+    { sigla: "FIS313",  nombre: "FISICA I",              par: "H", doc: "Docente por asignar", final: 51, t2: [0, 51] },
+    { sigla: "LFIS313", nombre: "LABORATORIO DE FISICA I", par: "K", doc: "Docente por asignar", final: 65, t2: [0, 51] },
+    { sigla: "QMC100",  nombre: "QUIMICA GENERAL",       par: "D", doc: "Docente por asignar", final: 75, t2: [0, 51] },
+    { sigla: "ITA314",  nombre: "SISTEMAS DEL AUTOMOTOR", par: "A", doc: "Docente por asignar", final: 68, t2: [0, 51] }
+  ]
+};
+
+/* ====== RENDER ====== */
+$(function () {
+  $(".nombre-usuario").text(DATOS.usuario);
+
+  // lista de inscripciones
+  DATOS.inscripciones.forEach(function (i, n) {
+    $("#lista-ins").append(
+      '<tr><td>' + (n + 1) + '</td><td>' + i.nombre + '</td><td>' + i.gestion + '</td><td>' + i.periodo + '</td>' +
+      '<td><button class="btn btn-cafe btn-sm" onclick="abrirInscripcion()"><i class="fa fa-folder-open"></i> &nbsp; Ingresar</button></td>' +
+      '<td><button class="btn btn-naranja btn-sm" style="padding:5px 6px;font-size:12px" onclick="abrirHorario()"><i class="fa fa-file-pdf-o"></i> Horarios</button></td></tr>'
+    );
+  });
+
+  // datos de la ventana de inscripción
+  $("#mat-nro").text(DATOS.matricula);
+  $("#mat-max").text(DATOS.maxMaterias);
+  $("#mat-insc").text(DATOS.materias.length);
+  $("#f-ini").text(DATOS.fechaIni); $("#f-fin").text(DATOS.fechaFin);
+  $("#h-ini").text(DATOS.horaIni);  $("#h-fin").text(DATOS.horaFin);
+
+  DATOS.materias.forEach(function (m, n) {
+    $("#tabla-materias").append(
+      '<tr><td>' + (n + 1) + '</td><td>' + m.sigla + '</td><td>' + m.nombre + '</td><td>' +
+      '<button class="btn btn-naranja" onclick="abrirParalelos(' + n + ')"><span class="glyphicon glyphicon-ok"></span> Par. ' + m.par + '</button> ' +
+      '<button class="btn btn-primary" onclick="abrirNotas(' + n + ')"><span class="glyphicon glyphicon-edit"></span></button>' +
+      '</td></tr>'
+    );
+  });
+
+  // horario de ejemplo
+  var dias = ["", "", "", "", ""], filas = [
+    ["06:45", "MAT100 - L", "FIS313 - H", "MAT100 - L", "FIS313 - H", "QMC100 - D"],
+    ["08:15", "MAT101 - C", "ART100 - A", "MAT101 - C", "ART100 - A", "ITA314 - A"],
+    ["09:45", "QMC100 - D", "LFIS313 - K", "", "ITA314 - A", ""]
+  ];
+  filas.forEach(function (f) {
+    $("#horario-cuerpo").append("<tr><td>" + f.join("</td><td>") + "</td></tr>");
+  });
+});
+
+/* ====== DATOS PERSONALES Y ACADÉMICOS (ejemplo: cámbialos) ====== */
+DATOS.persona = {
+  cedula: "0000000", paterno: "APELLIDO", materno: "APELLIDO", nombres: "NOMBRES",
+  fnac: "01/01/2005", titulo: "UNIVERSITARIO", tipoBach: "", admin: "", area: "",
+  nacionalidad: "BOLIVIANO", departamento: "LA PAZ",
+  genero: "MASCULINO", correo: "correo@ejemplo.com", celular: "70000000", diploma: "",
+  direccion: "C/ Ejemplo N° 123 - EL ALTO", sangre: "RH O+", fijo: "",
+  registro: "0000000", pensum: "2021", carrera: "MECANICA AUTOMOTRIZ"
+};
+var AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#7fc31c"/><circle cx="50" cy="38" r="16" fill="#6a8aa0"/><path d="M18 100c2-26 16-36 32-36s30 10 32 36z" fill="#7a6a78"/></svg>');
+var HIST = [
+  { sigla: "MAT100",  materia: "ALGEBRA",                par: "L", nota: 51, folio: 12, doc: "M.Sc. LUIS FERNANDO POCOREY CHOQUE", sem: 1 },
+  { sigla: "FIS313",  materia: "FISICA I",               par: "H", nota: 51, folio: 26, doc: "M.Sc. NOMBRE DOCENTE APELLIDO",      sem: 1 },
+  { sigla: "LFIS313", materia: "LABORATORIO DE FISICA I", par: "K", nota: 65, folio: 40, doc: "Lic. NOMBRE DOCENTE APELLIDO",       sem: 1 },
+  { sigla: "ITA314",  materia: "SISTEMAS DEL AUTOMOTOR", par: "A", nota: 68, folio: 45, doc: "Lic. NOMBRE DOCENTE APELLIDO",       sem: 1 },
+  { sigla: "ART100",  materia: "DIBUJO TECNICO I",       par: "A", nota: 51, folio: 48, doc: "Ing. NOMBRE DOCENTE APELLIDO",       sem: 1 },
+  { sigla: "MAT101",  materia: "CALCULO I",              par: "C", nota: 51, folio: 56, doc: "M.Sc. NOMBRE DOCENTE APELLIDO",      sem: 1 }
+];
+var GESTION = 2026, PERIODO = "SEGUNDO";
+function nombreCorto() { var P = DATOS.persona; return P.paterno + " " + P.materno + " " + P.nombres; }
+function estadisticas() {
+  var apr = HIST.filter(function (m) { return m.nota >= 51; }), sum = function (a) { return a.reduce(function (t, m) { return t + m.nota; }, 0); };
+  return { ins: HIST.length, apr: apr.length, rep: HIST.length - apr.length, aband: 0,
+    prom: HIST.length ? (sum(HIST) / HIST.length).toFixed(2) : "0.00", promApr: apr.length ? (sum(apr) / apr.length).toFixed(2) : "0.00", aprobadas: apr };
+}
+
+$(function () {
+  var P = DATOS.persona;
+  $(".avatar-grande,.avatar-chico").attr("src", AVATAR);
+  $(".est-nombre").text(nombreCorto()); $(".est-ci").text(P.cedula); $(".est-reg").text(P.registro); $(".est-pensum").text(P.pensum);
+
+  // formulario de datos personales
+  function campo(id, lab, val, o) {
+    o = o || {}; var req = o.req ? ' <span class="req">*</span>' : "", ctl;
+    if (o.opts) ctl = '<select class="form-control" id="' + id + '">' + o.opts.map(function (x) { return "<option" + (x === val ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select>";
+    else if (o.area) ctl = '<textarea class="form-control" id="' + id + '">' + val + "</textarea>";
+    else ctl = '<input class="form-control" id="' + id + '" value="' + val + '"' + (o.ro ? " readonly" : "") + ">";
+    return '<div class="fila"><label>' + lab + req + "</label>" + ctl + "</div>";
+  }
+  var izq = [["cedula", "Cédula", P.cedula], ["paterno", "Paterno", P.paterno], ["materno", "Materno", P.materno], ["nombres", "Nombres", P.nombres],
+    ["fnac", "Fecha Nacimiento", P.fnac], ["titulo", "Titulo Academico", P.titulo], ["tipoBach", "Tipo Bachiller", P.tipoBach], ["admin", "Administración", P.admin],
+    ["area", "Area", P.area], ["nacionalidad", "Nacionalidad", P.nacionalidad], ["departamento", "Departamento", P.departamento]];
+  $("#col-izq").html(izq.map(function (c) { return campo(c[0], c[1], c[2], { ro: true }); }).join(""));
+  var sangre = ["RH O+", "RH O-", "RH A+", "RH A-", "RH B+", "RH B-", "RH AB+", "RH AB-"];
+  $("#col-der").html(
+    campo("genero", "Género", P.genero, { req: 1, opts: ["MASCULINO", "FEMENINO"] }) +
+    campo("correo", "Correo", P.correo, { req: 1 }) + campo("celular", "Celular", P.celular, { req: 1 }) +
+    campo("diploma", "Nro Diploma de Bachiller", P.diploma, { req: 1 }) + campo("direccion", "Dirección", P.direccion, { req: 1, area: 1 }) +
+    campo("sangre", "Grupo Sanguineo", P.sangre, { req: 1, opts: sangre }) + campo("fijo", "Telefono Fijo", P.fijo, { req: 1 }) +
+    '<button class="btn-actualizar" onclick="actualizarDatos()">Actualizar Información</button>'
+  );
+
+  // historial
+  var E = estadisticas(), h = '<tr class="grupo"><td colspan="9">&nbsp;' + GESTION + " &nbsp; " + PERIODO + "</td></tr>";
+  HIST.forEach(function (m, i) {
+    var ok = m.nota >= 51;
+    h += "<tr><td>&nbsp;" + (i + 1) + "</td><td>" + m.sigla + "</td><td>" + m.materia + "</td><td>" + m.par + "</td><td>" + m.nota + "</td><td>" + m.folio + "</td><td></td>" +
+      '<td class="' + (ok ? "apr" : "rep") + '">' + (ok ? "APROBADO" : "REPROBADO") + "</td><td>" + m.doc + "</td></tr>";
+  });
+  $("#hist-cuerpo").html(h);
+  $("#hist-resumen").html(
+    '<td class="c-azul">INSCRITAS : ' + E.ins + '</td><td class="c-verde">APROBADAS : ' + E.apr + '</td><td class="c-rojo">REPROBADAS : ' + E.rep +
+    '</td><td class="c-cafe">ABANDONOS : ' + E.aband + '</td><td class="c-neg">PROM.GRAL : ' + E.prom + '</td><td class="c-neg">PROM.APROB : ' + E.promApr + "</td>");
+  $("#hist-panel").html(
+    '<tr><td class="c-azul">INSCRITAS : ' + E.ins + '</td><td class="c-verde">APROBADAS : ' + E.apr + '</td><td class="c-rojo">REPROBADAS : ' + E.rep + '</td><td class="c-cafe">ABANDONOS : ' + E.aband + '</td><td class="c-azul">CONVALIDADAS : 0</td></tr>' +
+    '<tr><td class="c-azul">LIBERADAS : 0</td><td class="c-azul">IDIOMA : 0</td><td class="c-azul">ACTIVIDADES : 0</td><td class="c-neg">PROM.GRAL : ' + E.prom + '</td><td class="c-neg">PROM.APROB : ' + E.promApr + "</td></tr>");
+
+  // record (solo aprobadas, agrupadas por semestre)
+  var r = "";
+  for (var sm = 1; sm <= 9; sm++) {
+    r += '<tr class="grupo"><td colspan="8">&nbsp;' + sm + " &nbsp;SEMESTRAL</td></tr>";
+    E.aprobadas.filter(function (m) { return m.sem === sm; }).forEach(function (m) {
+      r += "<tr><td>" + m.sigla + "</td><td>" + m.materia + '</td><td class="text-center">' + m.nota + '</td><td class="text-center">' + PERIODO + '</td><td class="text-center">' + GESTION + '</td><td class="text-center">' + m.folio + "</td><td></td><td></td></tr>";
+    });
+  }
+  $("#rec-cuerpo").html(r);
+  $("#rec-panel").html('<tr><td class="c-verde" style="width:50%">APROBADAS : ' + E.apr + '</td><td class="c-azul">PROM.APROB : ' + E.promApr + "</td></tr>");
+});
+
+function actualizarDatos() {
+  ["genero", "correo", "celular", "diploma", "direccion", "sangre", "fijo"].forEach(function (k) { DATOS.persona[k] = $("#" + k).val(); });
+  alert("Datos actualizados correctamente.");
+}
+
+/* ====== GENERAR PDF (jsPDF) ====== */
+function genPDF(tipo) {
+  var J = window.jspdf.jsPDF, d = new J({ unit: "mm", format: "letter" }), P = DATOS.persona, E = estadisticas();
+  var W = 215.9, L = 12, R = W - 12, esRec = tipo === "record";
+  var fecha = new Date().toLocaleDateString("es-BO", { day: "numeric", month: "long", year: "numeric" });
+
+  // escudo (marcador de posición) y encabezado
+  d.setDrawColor(80); d.setLineWidth(0.3); d.circle(24, 24, 9); d.setFont("helvetica", "bold"); d.setFontSize(5); d.text("UMSA", 24, 24.8, { align: "center" });
+  d.setFont("helvetica", "normal"); d.setFontSize(8);
+  ["UNIVERSIDAD MAYOR DE SAN ANDRES", "FACULTAD DE TECNOLOGIA", "CARRERA " + P.carrera].forEach(function (t, i) { d.text(t, 38, 19 + i * 3.8); });
+
+  // QR
+  try {
+    var qr = qrcode(0, "M"); qr.addData("SSA|" + P.registro + "|" + tipo + "|" + fecha); qr.make();
+    var n = qr.getModuleCount(), tam = 24, c = tam / n;
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (qr.isDark(i, j)) { d.setFillColor(0); d.rect(R - tam + j * c, 14 + i * c, c + 0.02, c + 0.02, "F"); }
+  } catch (e) {}
+
+  d.setFont("helvetica", "bold"); d.setFontSize(8.5); d.text(esRec ? "RECORD ACADEMICO" : "HISTORIAL ACADEMICO", W / 2, 37, { align: "center" });
+  d.setFontSize(7.5); d.text("PENSUM DE ESTUDIO " + P.pensum, W / 2, 41.5, { align: "center" });
+  d.setFont("helvetica", "normal"); d.setFontSize(5.5); d.text("Fecha: La Paz, " + fecha, R, 43.5, { align: "right" });
+  d.setFontSize(7); d.text("Nombre(s) " + nombreCorto(), 30, 47.5); d.text("Cedula : " + P.cedula, 38, 51.5); d.text("Reg. Univ. :  " + P.registro, 92, 51.5);
+
+  var y = 58;
+  function texto(t, x, yy, o) { d.text(String(t), x, yy, o || {}); }
+  function franja(txt, yy) { d.setFillColor(215); d.rect(L, yy - 2.8, R - L, 3.9, "F"); d.setFont("helvetica", "bold"); d.setFontSize(6.5); texto(txt, L + 1, yy); d.setFont("helvetica", "normal"); }
+
+  d.setFont("helvetica", "bold"); d.setFontSize(5.8);
+  if (esRec) {
+    texto("Sigla", L, y); texto("Materia", 34, y); texto("Nota", 104, y, { align: "center" }); texto("Periodo", 122, y, { align: "center" });
+    texto("Gestion", 142, y, { align: "center" }); texto("Folio", 158, y, { align: "center" }); texto("Libro", 170, y, { align: "center" }); texto("Observacion", 188, y, { align: "center" });
+  } else {
+    texto("No.", L, y); texto("Sigla", 20, y); texto("Materia", 52, y, { align: "center" }); texto("Par.", 92, y, { align: "center" }); texto("Nota", 101, y, { align: "center" });
+    texto("Folio", 110, y, { align: "center" }); texto("Libro", 118, y, { align: "center" }); texto("Observacion", 133, y, { align: "center" }); texto("Docente", 178, y, { align: "center" });
+  }
+  y += 4.5; d.setFont("helvetica", "normal"); d.setFontSize(6);
+
+  if (esRec) {
+    for (var sm = 1; sm <= 9; sm++) {
+      franja(sm + "  SEMESTRAL", y); y += 4.6;
+      E.aprobadas.filter(function (m) { return m.sem === sm; }).forEach(function (m) {
+        texto(m.sigla, L + 1, y); texto(m.materia, 34, y); texto(m.nota, 104, y, { align: "center" }); texto(PERIODO, 122, y, { align: "center" });
+        texto(GESTION, 142, y, { align: "center" }); texto(m.folio, 158, y, { align: "center" }); y += 3.8;
+      });
+    }
+    y += 2; d.setFillColor(235); d.rect(L, y - 3, R - L, 4.4, "F"); d.setFont("helvetica", "bold");
+    texto("Aprobadas = " + E.apr, L + 2, y); texto("Prom. Aprob. = " + E.promApr, 80, y);
+  } else {
+    franja(GESTION + "   " + PERIODO, y); y += 4.8;
+    HIST.forEach(function (m, i) {
+      var ok = m.nota >= 51;
+      texto(i + 1, L + 3, y, { align: "right" }); texto(m.sigla, 20, y); texto(m.materia, 34, y); texto(m.par, 92, y, { align: "center" });
+      texto(m.nota, 101, y, { align: "center" }); texto(m.folio, 110, y, { align: "center" }); texto(ok ? "APROBADO" : "REPROBADO", 133, y, { align: "center" });
+      d.setFontSize(5.4); texto(m.doc.substring(0, 42), 151, y); d.setFontSize(6); y += 3.8;
+    });
+    y += 1; d.setFillColor(235); d.rect(L, y - 2.8, R - L, 4, "F"); d.setFont("helvetica", "bold"); d.setFontSize(5.8);
+    texto("Nro. Inscritas = " + E.ins, L + 2, y); texto("Aprobadas = " + E.apr, 45, y); texto("Reprobadas " + E.rep, 72, y);
+    texto("Abandonos = " + E.aband, 100, y); texto("Prom. Gral. = " + E.prom, 128, y); texto("Prom. Aprob. = " + E.promApr, 155, y);
+    y += 6; d.setFontSize(5.6);
+    texto("INSCRITAS : " + E.ins + "   APROBADAS : " + E.apr + "   REPROBADAS : " + E.rep + "   ABANDONOS : " + E.aband + "   CONVALIDADAS : 0   LIBERADAS : 0   IDIOMA : 0   ACTIVIDADES : 0   PROM.GRAL. : " + E.prom + "   PROM.APROB. : " + E.promApr, L + 1, y);
+    y += 5; d.setFontSize(5.6); texto("MATRICULAS : " + GESTION, L + 1, y);
+  }
+  var url = d.output("bloburl"), w = window.open(url, "_blank");
+  if (!w) d.save((esRec ? "record" : "historial") + "_academico.pdf");
+}
+
+/* ====== NAVEGACIÓN ====== */
+function irA(v) {
+  $("#view-home, .vista").hide();
+  $("#view-" + v).show();
+  $("body").toggleClass("home", v === "home");
+  $("#menu-admin").toggleClass("dim", v === "ins");
+  window.scrollTo(0, 0);
+}
+
+/* ====== VENTANAS ====== */
+function abrirInscripcion() { $("#modalInsc").modal("show"); }
+function abrirHorario() { $("#modalHorario").modal("show"); }
+
+function abrirNotas(n) {
+  var m = DATOS.materias[n];
+  $("#notas-titulo").text(m.nombre);
+  $("#notas-cuerpo").html(
+    '<tr><td>1</td><td>NOTA FINAL</td><td>' + m.final + '/100</td></tr>' +
+    '<tr class="fila-verde"><td></td><td>NOTA FINAL</td><td>' + m.final + '/100</td></tr>' +
+    '<tr class="fila-amarilla"><td></td><td>NOTA 2T</td><td>' + m.t2[0] + '/' + m.t2[1] + '</td></tr>'
+  );
+  $("#notas-doc").text(m.doc);
+  $("#modalNotas").modal("show");
+}
+
+function abrirParalelos(n) {
+  var m = DATOS.materias[n];
+  $("#par-titulo").text(m.sigla + " - " + m.nombre);
+  $("#par-cuerpo").html('<tr><td>Par. ' + m.par + '</td><td>' + m.doc + '</td><td><span class="label label-success">Inscrito</span></td></tr>');
+  $("#modalPar").modal("show");
+}
+
+/* ====== VENTANAS APILADAS (una encima de otra) ====== */
+$(document).on("show.bs.modal", ".modal", function () {
+  var z = 1050 + 10 * $(".modal:visible").length;
+  $(this).css("z-index", z);
+  setTimeout(function () {
+    $(".modal-backdrop").not(".apilada").css("z-index", z - 1).addClass("apilada");
+  }, 0);
+});
+$(document).on("hidden.bs.modal", ".modal", function () {
+  if ($(".modal:visible").length) $("body").addClass("modal-open");
+});
+</script>
+</body>
+</html>
