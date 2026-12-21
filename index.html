@@ -361,12 +361,12 @@ var DATOS = {
   inscripciones: [{ nombre: "SEGUNDO 2026", gestion: 2026, periodo: "SEGUNDO" }],
   materias: [
     { sigla: "MAT100",  nombre: "ALGEBRA",               par: "L", doc: "M.Sc. LUIS FERNANDO POCOREY CHOQUE", final: 51, t2: [0, 51] },
-    { sigla: "MAT101",  nombre: "CALCULO I",             par: "C", doc: "Docente por asignar", final: 51, t2: [0, 51] },
-    { sigla: "ART100",  nombre: "DIBUJO TECNICO I",      par: "A", doc: "Docente por asignar", final: 51, t2: [0, 51] },
-    { sigla: "FIS313",  nombre: "FISICA I",              par: "H", doc: "Docente por asignar", final: 51, t2: [0, 51] },
-    { sigla: "LFIS313", nombre: "LABORATORIO DE FISICA I", par: "K", doc: "Docente por asignar", final: 65, t2: [0, 51] },
-    { sigla: "QMC100",  nombre: "QUIMICA GENERAL",       par: "D", doc: "Docente por asignar", final: 75, t2: [0, 51] },
-    { sigla: "ITA314",  nombre: "SISTEMAS DEL AUTOMOTOR", par: "A", doc: "Docente por asignar", final: 68, t2: [0, 51] }
+    { sigla: "MAT101",  nombre: "CALCULO I",             par: "C", doc: "M.Sc. JULIO DANIEL LIMA MARQUEZ", final: 51, t2: [0, 51] },
+    { sigla: "ART100",  nombre: "DIBUJO TECNICO I",      par: "A", doc: "Ing. JUAN EDGAR QUINTANILLA QUIROGA", final: 51, t2: [0, 51] },
+    { sigla: "FIS313",  nombre: "FISICA I",              par: "H", doc: "M.Sc. MIRTHA DEL ROSARIO RAMIREZ AVILA", final: 51, t2: [0, 51] },
+    { sigla: "LFIS313", nombre: "LABORATORIO DE FISICA I", par: "K", doc: "Lic. JAVIER ZENOBIO CALDERON GUERRA", final: 65, t2: [0, 51] },
+    { sigla: "QMC100",  nombre: "QUIMICA GENERAL",       par: "D", doc: "Lic. ILCIA ROXANA BELLOT VALDA", final: 75, t2: [0, 51] },
+    { sigla: "ITA314",  nombre: "SISTEMAS DEL AUTOMOTOR", par: "A", doc: "Lic. MARIO MAMANI CONDORI", final: 68, t2: [0, 51] }
   ]
 };
 
@@ -419,16 +419,31 @@ DATOS.persona = {
   direccion: "C/ Ejemplo N° 123 - EL ALTO", sangre: "RH O+", fijo: "",
   registro: "1913721", pensum: "2021", carrera: "MECANICA AUTOMOTRIZ"
 };
-var AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#7fc31c"/><circle cx="50" cy="38" r="16" fill="#6a8aa0"/><path d="M18 100c2-26 16-36 32-36s30 10 32 36z" fill="#7a6a78"/></svg>');
+var AVATAR = '7f4db2d0-e798-4b85-b3d6-7a1af41328ca.jpeg'
+//'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#7fc31c"/><circle cx="50" cy="38" r="16" fill="#6a8aa0"/><path d="M18 100c2-26 16-36 32-36s30 10 32 36z" fill="#7a6a78"/></svg>');
 var HIST = [
-  { sigla: "MAT100",  materia: "ALGEBRA",                par: "L", nota: 51, folio: 12, doc: "M.Sc. LUIS FERNANDO POCOREY CHOQUE", sem: 1 },
-  { sigla: "FIS313",  materia: "FISICA I",               par: "H", nota: 51, folio: 26, doc: "M.Sc. NOMBRE DOCENTE APELLIDO",      sem: 1 },
-  { sigla: "LFIS313", materia: "LABORATORIO DE FISICA I", par: "K", nota: 65, folio: 40, doc: "Lic. NOMBRE DOCENTE APELLIDO",       sem: 1 },
-  { sigla: "ITA314",  materia: "SISTEMAS DEL AUTOMOTOR", par: "A", nota: 68, folio: 45, doc: "Lic. NOMBRE DOCENTE APELLIDO",       sem: 1 },
-  { sigla: "ART100",  materia: "DIBUJO TECNICO I",       par: "A", nota: 51, folio: 48, doc: "Ing. NOMBRE DOCENTE APELLIDO",       sem: 1 },
-  { sigla: "MAT101",  materia: "CALCULO I",              par: "C", nota: 51, folio: 56, doc: "M.Sc. NOMBRE DOCENTE APELLIDO",      sem: 1 }
+  { sigla: "MAT100",  materia: "ALGEBRA",                par: "L", nota: 55, folio: 12, doc: "M.Sc. LUIS FERNANDO POCOREY CHOQUE", sem: 1 },
+  { sigla: "FIS313",  materia: "FISICA I",               par: "H", nota: 59, folio: 26, doc: "M.Sc. MIRTHA DEL ROSARIO RAMIREZ AVILA",      sem: 1 },
+  { sigla: "LFIS313", materia: "LABORATORIO DE FISICA I", par: "K", nota: 65, folio: 40, doc: "Lic. JAVIER ZENOBIO CALDERON GUERRA",       sem: 1 },
+  { sigla: "ITA314",  materia: "SISTEMAS DEL AUTOMOTOR", par: "A", nota: 68, folio: 45, doc: "Lic. MARIO MAMANI CONDORI",       sem: 1 },
+  { sigla: "ART100",  materia: "DIBUJO TECNICO I",       par: "A", nota: 53, folio: 48, doc: "Ing. JUAN EDGAR QUINTANILLA QUIROGA",       sem: 1 },
+  { sigla: "MAT101",  materia: "CALCULO I",              par: "C", nota: 51, folio: 56, doc: "M.Sc. JULIO DANIEL LIMA MARQUEZ",      sem: 1 },
+
 ];
 var GESTION = 2026, PERIODO = "SEGUNDO";
+var LOGO = 'images.png', LOGO_DATA = null, LOGO_RATIO = 1;
+(function cargarLogo() {
+  if (!LOGO) return;
+  var im = new Image();
+  im.onload = function () {
+    try {
+      var c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      c.getContext("2d").drawImage(im, 0, 0);
+      LOGO_DATA = c.toDataURL("image/png"); LOGO_RATIO = im.naturalWidth / im.naturalHeight;
+    } catch (e) { LOGO_DATA = null; }
+  };
+  im.src = LOGO;
+})();
 function nombreCorto() { var P = DATOS.persona; return P.paterno + " " + P.materno + " " + P.nombres; }
 function estadisticas() {
   var apr = HIST.filter(function (m) { return m.nota >= 51; }), sum = function (a) { return a.reduce(function (t, m) { return t + m.nota; }, 0); };
@@ -501,8 +516,11 @@ function genPDF(tipo) {
   var fecha = new Date().toLocaleDateString("es-BO", { day: "numeric", month: "long", year: "numeric" });
 
   // escudo (marcador de posición) y encabezado
-  d.setDrawColor(80); d.setLineWidth(0.3); d.circle(24, 24, 9); d.setFont("helvetica", "bold"); d.setFontSize(5); d.text("UMSA", 24, 24.8, { align: "center" });
-  d.setFont("helvetica", "normal"); d.setFontSize(8);
+if (LOGO_DATA) {
+    var bw = 22, bh = 30, w0 = bw, h0 = bw / LOGO_RATIO;
+    if (h0 > bh) { h0 = bh; w0 = bh * LOGO_RATIO; }
+    d.addImage(LOGO_DATA, "PNG", 14 + (bw - w0) / 2, 14 + (bh - h0) / 2, w0, h0);
+}  d.setFont("helvetica", "normal"); d.setFontSize(8);
   ["UNIVERSIDAD MAYOR DE SAN ANDRES", "FACULTAD DE TECNOLOGIA", "CARRERA " + P.carrera].forEach(function (t, i) { d.text(t, 38, 19 + i * 3.8); });
 
   // QR
